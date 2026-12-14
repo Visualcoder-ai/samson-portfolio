@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+@theme inline {
+  --font-sans: var(--font-google-sans), "Google Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: var(--font-instrument-serif), "Instrument Serif", Georgia, Cambria, serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
 /* ─── Design tokens ─────────────────────────────────────────────────────── */
 :root {
   --paper: #f4f2ee;
@@ -16,6 +22,12 @@
   --max-w: 1320px;
 }
 
+body {
+  --font-display: var(--font-google-sans), "Google Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: var(--font-instrument-serif), "Instrument Serif", Georgia, Cambria, serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
 /* ─── Base resets ───────────────────────────────────────────────────────── */
 @layer base {
   * {
@@ -28,13 +40,17 @@
     scroll-behavior: auto; /* Lenis handles smooth scrolling */
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
 
   body {
     margin: 0;
     min-height: 100svh;
     background-color: var(--paper);
+    color: var(--ink);
     overflow-x: hidden;
+    font-family: var(--font-display);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
   ::selection {
@@ -62,11 +78,10 @@
     max-width: 100%;
   }
 
-  /* Focus styles */
   :focus-visible {
     outline: 2px solid var(--ink);
     outline-offset: 3px;
-    border-radius: 4px;
+    border-radius: 6px;
   }
 }
 
@@ -89,34 +104,35 @@
   /* Section tag: "03 — Selected work" */
   .section-tag {
     font-family: var(--font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.05em;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--mute);
-    margin-bottom: 1rem;
-    display: flex;
+    margin-bottom: 1.1rem;
+    display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.65rem;
   }
 
   .section-tag::after {
     content: "";
     display: inline-block;
-    width: 24px;
+    width: 28px;
     height: 1px;
     background: var(--faint);
-    vertical-align: middle;
+    opacity: 0.7;
   }
 
-  /* Section headings */
+  /* Section headings: bold Google Sans + tight tracking + Instrument Serif italic accent */
   .section-heading {
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-size: clamp(2.25rem, 5.2vw, 3.85rem);
     letter-spacing: -0.045em;
     line-height: 1;
     color: var(--ink);
-    margin: 0 0 2rem;
+    margin: 0 0 2.25rem;
   }
 
   .section-heading .italic-accent {
@@ -124,36 +140,44 @@
     font-style: italic;
     font-weight: 400;
     color: var(--mute);
+    letter-spacing: -0.01em;
+    font-size: 1.08em;
   }
 
-  /* Buttons */
+  /* Pill-shaped buttons */
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    padding: 0.75rem 1.75rem;
+    padding: 0.8rem 1.75rem;
     border-radius: 9999px;
+    font-family: var(--font-display);
     font-size: 0.875rem;
     font-weight: 500;
-    letter-spacing: 0.01em;
-    transition: all 0.4s var(--ease);
+    letter-spacing: -0.01em;
+    transition: background-color 0.35s var(--ease), color 0.35s var(--ease),
+      border-color 0.35s var(--ease), transform 0.35s var(--ease),
+      box-shadow 0.35s var(--ease);
     white-space: nowrap;
+    text-decoration: none;
   }
 
   .btn-primary {
     background-color: var(--ink);
     color: var(--paper);
+    border: 1px solid var(--ink);
   }
 
   .btn-primary:hover {
     background-color: var(--ink-2);
+    border-color: var(--ink-2);
     transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 10px 26px -6px rgba(13, 13, 13, 0.22);
   }
 
   .btn-secondary {
-    background-color: transparent;
+    background-color: rgba(255, 255, 255, 0.55);
     border: 1px solid var(--line);
     color: var(--ink);
   }
@@ -163,28 +187,30 @@
     color: var(--paper);
     border-color: var(--ink);
     transform: translateY(-2px);
+    box-shadow: 0 8px 22px -6px rgba(13, 13, 13, 0.14);
   }
 
-  /* Cards */
+  /* Cards: white, radius 24-28px, 1px hairline inset shadow, soft large shadow when active */
   .card {
     background: var(--card);
-    border-radius: 24px;
+    border-radius: 28px;
     box-shadow: inset 0 0 0 1px var(--line);
-    transition: box-shadow 0.4s var(--ease);
+    transition: box-shadow 0.45s var(--ease), transform 0.45s var(--ease);
   }
 
   .card:hover,
   .card.active {
     box-shadow: inset 0 0 0 1px var(--line),
-      0 24px 48px -12px rgba(0, 0, 0, 0.08);
+      0 24px 52px -14px rgba(13, 13, 13, 0.09);
   }
 
   /* Reveal on scroll */
   .rv {
     opacity: 0;
     transform: translateY(24px);
-    transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
-    transition-delay: calc(var(--i, 0) * 80ms);
+    transition: opacity 0.85s var(--ease), transform 0.85s var(--ease);
+    transition-delay: calc(var(--i, 0) * 75ms);
+    will-change: opacity, transform;
   }
 
   .rv.is-in {
@@ -194,12 +220,20 @@
 
   .rv-mask {
     clip-path: inset(100% 0 0 0);
-    transition: clip-path 0.8s var(--ease);
-    transition-delay: calc(var(--i, 0) * 80ms);
+    transition: clip-path 0.85s var(--ease);
+    transition-delay: calc(var(--i, 0) * 75ms);
   }
 
   .rv-mask.is-in {
     clip-path: inset(0 0 0 0);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
 }
 
@@ -218,12 +252,12 @@
   }
 
   .rv {
-    opacity: 1;
-    transform: none;
+    opacity: 1 !important;
+    transform: none !important;
   }
 
   .rv-mask {
-    clip-path: none;
+    clip-path: none !important;
   }
 }
 
